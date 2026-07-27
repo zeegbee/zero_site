@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИнвестГайд — Биржевые инструменты для новичков</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">Invest<span>Guide</span></a>
+        <ul class="nav-links">
+            <li><a href="#cards">Инструменты</a></li>
+            <li><a href="#about">О проекте</a></li>
+            <li><a href="#cta" class="nav-cta">Начать</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Образовательный проект</div>
+            <h1 class="hero-title">
+                Биржевые инструменты<br>
+                <span>простым языком</span>
+            </h1>
+            <p class="hero-desc">
+                Разберитесь в акциях, облигациях, криптовалюте и других финансовых инструментах за вечер. Без воды и сложных терминов.
+            </p>
+            <div class="hero-actions">
+                <a href="#cards" class="btn-primary">
+                    Смотреть карточки
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="#about" class="btn-secondary">Подробнее</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Инструментов</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Уровня сложности</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5 мин</div>
+                <div class="stat-label">Среднее время чтения</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">0 ₽</div>
+                <div class="stat-label">Полностью бесплатно</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="cards">
+        <div class="section-header" id="sectionHeader">
+            <div class="section-label">Каталог</div>
+            <h2 class="section-title">Выберите инструмент</h2>
+            <p class="section-desc">Каждая карточка — краткий гид с ключевыми понятиями и объяснением простым языком.</p>
+        </div>
+
+        <div class="cards-grid">
+            {% for card in cards %}
+            <article class="card" style="--card-accent: {{ card.accent }};" data-id="{{ card.id }}">
+                <div class="card-icon" style="background: {{ card.gradient }};">{{ card.icon }}</div>
+                <div class="card-top">
+                    <div></div>
+                    <div class="card-tags">
+                        <span class="card-tag">{{ card.difficulty }}</span>
+                        <span class="card-tag">{{ card.read_time }}</span>
+                    </div>
+                </div>
+                <h3 class="card-title">{{ card.title }}</h3>
+                <p class="card-subtitle">{{ card.subtitle }}</p>
+                <button class="card-link" onclick="openCard({{ card.id }})">
+                    Открыть материал
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="section" id="cta">
+        <div class="cta">
+            <h2 class="cta-title">Готовы начать?</h2>
+            <p class="cta-desc">Выберите любую карточку и изучите инструмент за 5 минут. Знания — лучшая инвестиция.</p>
+            <a href="#cards" class="btn-primary">Выбрать инструмент</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-left">© 2026 InvestGuide — образовательный проект</div>
+        <div class="footer-right">
+            <a href="#about">О проекте</a>
+            <a href="#cards">Инструменты</a>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-icon" id="modalIcon"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-subtitle" id="modalSubtitle"></p>
+            <div class="modal-tags">
+                <span class="modal-tag" id="modalDifficulty"></span>
+                <span class="modal-tag" id="modalTime"></span>
+            </div>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
